@@ -73,7 +73,7 @@ struct DotStyle: Equatable {
     static var current: DotStyle = {
         let defaults = UserDefaults.standard
         let size = defaults.object(forKey: "dotDiameter") as? Int ?? 10
-        return DotStyle(rgb: defaults.integer(forKey: "dotColor"), diameter: min(24, max(4, size)))
+        return DotStyle(rgb: defaults.object(forKey: "dotColor") as? Int ?? 0xC8E64A, diameter: min(24, max(4, size))) // tennis-ball green default for Crush
     }()
 
     var rgb = 0
