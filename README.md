@@ -1,3 +1,5 @@
+> **Fork note (Clark934):** personal-use fork that recolors the Puppy pet into Crush, a black-tri Miniature Australian Shepherd (black coat, white blaze/chest/paws, tan points, red collar, tennis-ball-green cursor dot). Upstream has no license file and the original designs/assets remain their creators' rights — do not redistribute or use commercially without permission.
+
 <p align="center"><img src="Artwork/Cat.svg" width="88" alt="PetCursor"></p>
 <h1 align="center">PetCursor</h1>
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
