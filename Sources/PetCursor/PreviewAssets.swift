@@ -15,13 +15,13 @@ func localized(_ zh: String, _ en: String) -> String { chinese ? zh : en }
 enum Coat: String, CaseIterable {
     case black, orange, tuxedo, calico, siamese, smoke, fox, bunny, bear, puppy, santa, frog
 
-    static var chosen = Coat(rawValue: UserDefaults.standard.string(forKey: "Pet") ?? "") ?? .black {
+    static var chosen = Coat(rawValue: UserDefaults.standard.string(forKey: "Pet") ?? "") ?? .puppy {
         didSet { UserDefaults.standard.set(chosen.rawValue, forKey: "Pet") }
     }
     var id: Int { Self.allCases.firstIndex(of: self)! }
     var title: String {
-        let zh = ["黑猫","橘猫","奶牛猫","三花猫","暹罗猫","灰虎斑","赤狐","白兔","棕熊","小狗","圣诞猫","青蛙"]
-        let en = ["Black Cat","Tabby","Tuxedo","Calico","Siamese","Smoke","Fox","Bunny","Bear","Puppy","Santa Cat","Frog"]
+        let zh = ["黑猫","橘猫","奶牛猫","三花猫","暹罗猫","灰虎斑","赤狐","白兔","棕熊","Crush","圣诞猫","青蛙"]
+        let en = ["Black Cat","Tabby","Tuxedo","Calico","Siamese","Smoke","Fox","Bunny","Bear","Crush","Santa Cat","Frog"]
         return localized(zh[id], en[id])
     }
 }
