@@ -110,6 +110,16 @@ static float4 shade(float2 at, constant U &u, constant Prim *pr) {
             if (part == 8 && pat == 7) m = 1;
         }
         col = mix(col, u.fur2.rgb, clamp(m, 0.0, 1.0));
+        if (u.p3.z == 4) {                                                    // Crush black-tri: tan points (inner uniform)
+            float tan = 0.0;
+            if (part == 2 && hh > 0 && f > 0) {                               // tan eyebrows and cheeks
+                tan = max(tan, 1 - smoothstep(.10, .16, length(float2((abs(l) - .43) * 1.4, uu - .30))));
+                tan = max(tan, 1 - smoothstep(.16, .24, length(float2((abs(l) - .66) * 1.2, uu + .28))));
+            }
+            if (part == 4 || part == 6) tan = max(tan, smoothstep(.42, .50, T) * (1 - smoothstep(.68, .74, T))); // tan lower legs above white paws
+            if (part == 0 || part == 1) tan = max(tan, smoothstep(.02, .10, -dorsal) * (1 - smoothstep(.22, .30, -dorsal)) * .8); // tan belly fringe
+            col = mix(col, u.inner.rgb, clamp(tan, 0.0, 1.0));
+        }
         if (pat >= 6) {                                                        // boots and belt in the cape's colour
             float ac = part == 7 ? 1.0 : (part == 4 || part == 6) ? smoothstep(.70, .74, T) : part == 0 ? 1 - smoothstep(.055, .075, abs(T - .30)) : 0.0;
             col = mix(col, u.acc.rgb, ac);
